@@ -11,20 +11,9 @@ echo.
 echo  Converting resume.html to resume.pdf ...
 echo.
 
-if not exist "%EDGE%" (
-  echo  [ERROR] Microsoft Edge not found at:
-  echo  %EDGE%
-  echo  Edit the EDGE variable inside this bat file.
-  pause
-  exit /b 1
-)
-
-if not exist "%SRC%" (
-  echo  [ERROR] resume.html not found at:
-  echo  %SRC%
-  pause
-  exit /b 1
-)
+rem goto style - no parenthesized blocks, safe with (x86) in paths
+if not exist "%EDGE%" goto :no_edge
+if not exist "%SRC%" goto :no_src
 
 rem remove old pdf so the success check is reliable
 if exist "%OUT%" del "%OUT%"
@@ -34,18 +23,37 @@ set "SRCURL=%SRC:\=/%"
 
 "%EDGE%" --headless --disable-gpu --no-first-run --no-pdf-header-footer --print-to-pdf="%OUT%" "file:///%SRCURL%"
 
-if exist "%OUT%" (
-  echo.
-  echo  [OK] PDF created:
-  echo  %OUT%
-  timeout /t 2 /nobreak >nul
-  start "" "%OUT%"
-) else (
-  echo.
-  echo  [ERROR] PDF was not created.
-  echo  Fallback: open resume.html in Edge, press Ctrl+P, choose Save as PDF.
-  pause
-)
+if not exist "%OUT%" goto :failed
 
+echo.
+echo  [OK] PDF created:
+echo  %OUT%
+%SystemRoot%\System32\ping.exe -n 3 127.0.0.1 >nul
+start "" "%OUT%"
+goto :done
+
+:no_edge
+echo.
+echo  [ERROR] Microsoft Edge not found at:
+echo  %EDGE%
+echo  Edit the EDGE variable inside this bat file.
+pause
+exit /b 1
+
+:no_src
+echo.
+echo  [ERROR] resume.html not found at:
+echo  %SRC%
+pause
+exit /b 1
+
+:failed
+echo.
+echo  [ERROR] PDF was not created.
+echo  Fallback: open resume.html in Edge, press Ctrl+P, choose Save as PDF.
+pause
+exit /b 1
+
+:done
 endlocal
-exit
+exit /b 0

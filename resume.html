@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【TODO：换成你的名字】 -->
+  <title>你的名字 · 简历</title>
+  <style>
+    /* ========== 设计变量（与主页 index.html 同款） ========== */
+    :root {
+      --paper: #ffffff;
+      --ink:   #1a1a1a;
+      --ink-2: #454545;
+      --ink-3: #8a8a8a;
+      --line:  #ddd9d3;
+      --link:  #1e3a8a;
+      --serif: Georgia, "Times New Roman", "Songti SC", "STSong", SimSun, serif;
+      --sans:  system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body { background: #efecea; font-family: var(--sans); color: var(--ink); }
+
+    /* ===== 屏幕预览：居中一张 A4 纸 ===== */
+    .sheet {
+      background: var(--paper);
+      width: 210mm;
+      min-height: 297mm;
+      margin: 2.5rem auto;
+      padding: 14mm 16mm;
+      box-shadow: 0 2px 6px rgba(0,0,0,.07), 0 16px 40px rgba(0,0,0,.07);
+    }
+
+    /* 屏幕上的操作提示条，打印/PDF 时自动隐藏 */
+    .toolbar {
+      max-width: 210mm;
+      margin: 1.25rem auto 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      text-align: center;
+    }
+
+    /* ===== 打印 / 导出 PDF ===== */
+    @page { size: A4; margin: 14mm 16mm; }
+
+    @media print {
+      body { background: #fff; }
+      .sheet { margin: 0; padding: 0; width: auto; min-height: 0; box-shadow: none; }
+      .no-print { display: none !important; }
+    }
+
+    /* ===== 页眉 ===== */
+    h1 { font-family: var(--serif); font-size: 23pt; font-weight: 500; letter-spacing: -0.01em; }
+    h1 .en { color: #b8b6b2; font-weight: 400; font-size: 15pt; }
+
+    .tagline { margin-top: 2pt; font-size: 10.5pt; font-weight: 300; color: #a8a6a2; letter-spacing: .02em; }
+
+    .contact-line { margin-top: 5pt; font-size: 9pt; color: var(--ink-2); }
+    .contact-line .sep { color: #c4c2be; margin: 0 5pt; }
+
+    a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(30,58,138,.3); }
+
+    /* ===== 分节（与主页同款：细线 + 中文序数 + 小型大写） ===== */
+    section { margin-top: 13pt; border-top: 1px solid var(--line); padding-top: 7pt; }
+
+    .sec-label {
+      font-size: 8pt; text-transform: uppercase; letter-spacing: .2em;
+      color: var(--ink-3); margin-bottom: 8pt;
+    }
+    .sec-label .zh {
+      font-family: var(--serif); font-size: 9pt;
+      letter-spacing: .3em; margin-right: 7pt; color: var(--ink);
+    }
+
+    /* ===== 条目：标题一行（左标题右时间），下挂要点 ===== */
+    .entry { margin-bottom: 9pt; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .entry-title { font-family: var(--serif); font-size: 10.5pt; font-weight: 500; }
+    .entry-org   { font-size: 9.5pt; color: var(--ink-2); margin-top: 1pt; }
+    .entry-date  { font-size: 8.5pt; color: var(--ink-3); letter-spacing: .04em; white-space: nowrap; }
+
+    .entry ul { margin-top: 2pt; padding-left: 12pt; }
+    .entry li { font-size: 9.5pt; color: var(--ink-2); line-height: 1.6; list-style: none; }
+    .entry li::before { content: "— "; color: var(--ink-3); }
+
+    /* ===== 技能（词条式，与主页联系栏同款） ===== */
+    dl.skills { display: grid; grid-template-columns: 5.5rem 1fr; row-gap: 5pt; }
+    dl.skills dt { font-size: 8pt; text-transform: uppercase; letter-spacing: .15em; color: var(--ink-3); padding-top: 2pt; }
+    dl.skills dd { font-size: 9.5pt; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+
+  <p class="toolbar no-print">
+    屏幕预览 · 生成 PDF：<b>双击桌面「简历转PDF.bat」</b>，或在浏览器里 Ctrl+P（选「另存为 PDF」，勾选「背景图形」）
+  </p>
+
+  <main class="sheet">
+
+    <!-- ================= 页眉 ================= -->
+    <header>
+      <!-- 【TODO：换成你的名字】 -->
+      <h1>你的名字 <span class="en">/ Your Name</span></h1>
+      <!-- 【TODO：身份标签】 -->
+      <p class="tagline">独立开发者 · 全栈工程师</p>
+      <p class="contact-line">
+        <!-- 【TODO：邮箱、电话换成你的】 -->
+        <a href="mailto:your@email.com">your@email.com</a><span class="sep">·</span>138-XXXX-XXXX<span class="sep">·</span><a href="https://github.com/kevinyzy">github.com/kevinyzy</a><span class="sep">·</span><a href="https://kevinyzy.github.io">kevinyzy.github.io</a>
+      </p>
+    </header>
+
+    <!-- ================= 教育 ================= -->
+    <section>
+      <p class="sec-label"><span class="zh">壹</span>Education · 教育背景</p>
+      <div class="entry">
+        <div class="entry-head">
+          <!-- 【TODO：学校、专业、时间】 -->
+          <span class="entry-title">XX 大学</span>
+          <span class="entry-date">20XX.09 — 20XX.06</span>
+        </div>
+        <p class="entry-org">计算机科学与技术 · 本科</p>
+        <ul>
+          <li>主修课程 / GPA / 荣誉奖项，一行一条</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 工作 ================= -->
+    <section>
+      <p class="sec-label"><span class="zh">贰</span>Experience · 工作经历</p>
+      <div class="entry">
+        <div class="entry-head">
+          <!-- 【TODO：公司、职位、时间】 -->
+          <span class="entry-title">XX 公司 · 后端工程师</span>
+          <span class="entry-date">20XX.XX — 至今</span>
+        </div>
+        <ul>
+          <li>负责什么、做了什么、结果如何（量化优先：QPS、覆盖率、耗时下降 X%）</li>
+          <li>一行一条，2~4 条为宜</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 项目（已按你的真实项目预填） ================= -->
+    <section>
+      <p class="sec-label"><span class="zh">叁</span>Projects · 项目经历</p>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">微信小程序门户 · miniapp-portal</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <ul>
+          <li>uni-app + Vue 3 + TypeScript 构建的游戏合集小程序，GitHub Codespaces 云端编译、微信开发者工具发布</li>
+          <li>实现井字棋人机对战（Minimax 算法）、难度分级与比分系统</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">个人项目门户 Hub</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <ul>
+          <li>Next.js 16 + React 19 + Tailwind CSS 4 全栈作品集，30+ 页面，涵盖练习、产品、游戏、教学四大板块</li>
+          <li>含国际象棋（Minimax + Alpha-Beta 剪枝 + PGN 棋谱）、Three.js 3D 互动游戏等</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">商城系统</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <ul>
+          <li>Spring Boot 3 + MyBatis-Plus + MySQL + Redis 完整电商闭环：认证（Session + JWT）、商品、购物车、订单状态机、支付模拟与库存管理</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= 技能（已预填） ================= -->
+    <section>
+      <p class="sec-label"><span class="zh">肆</span>Skills · 专业技能</p>
+      <dl class="skills">
+        <dt>Frontend</dt>
+        <dd>TypeScript · React 19 · Next.js 16 · Vue 3 · uni-app · Tailwind CSS</dd>
+        <dt>Backend</dt>
+        <dd>Java · Spring Boot 3 · MyBatis-Plus · MySQL · Redis</dd>
+        <dt>Tools</dt>
+        <dd>Git · Docker · Vite · 微信小程序 · GitHub Actions</dd>
+      </dl>
+    </section>
+
+    <!-- 想加「荣誉奖项」等分节：复制上面任意 section 块，改文字即可
+    <section>
+      <p class="sec-label"><span class="zh">伍</span>Awards · 荣誉奖项</p>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">奖项名称</span>
+          <span class="entry-date">20XX</span>
+        </div>
+      </div>
+    </section>
+    -->
+
+  </main>
+</body>
+</html>
